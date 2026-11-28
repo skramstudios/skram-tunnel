@@ -30,6 +30,15 @@ skram-tunnel agent install-rules           # write the agent-rules section for e
 
 ## Install
 
+On macOS, Homebrew is the easiest route. The cask also installs bash, zsh and
+fish completions:
+
+```bash
+brew install skramstudios/tap/skram-tunnel
+```
+
+Anywhere else, or without Homebrew:
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/skramstudios/skram-tunnel/main/install.sh | sh
 ```
@@ -37,6 +46,9 @@ curl -fsSL https://raw.githubusercontent.com/skramstudios/skram-tunnel/main/inst
 Downloads the latest release for your machine (macOS or Linux, amd64 or
 arm64), verifies it against `checksums.txt`, and installs to `~/.local/bin`.
 `VERSION=v0.2.0` pins a release and `BIN_DIR` changes the directory.
+
+If a copy in `~/.local/bin` shadows the Homebrew one (a dev build, or an
+earlier `install.sh`), delete it and check `skram-tunnel version`.
 
 Docker is the one hard prerequisite: Traefik always runs as a container.
 
@@ -260,6 +272,20 @@ skram-tunnel agent install-rules --here     # only the checkout you're standing 
 skram-tunnel agent install-rules --repos my-app,other-repo
 skram-tunnel agent install-rules --check    # report drift, write nothing, exit 1 on any
 ```
+
+`--here` takes any checkout a plain run visits, a linked worktree of one
+included, and also one whose `remote:` or `paths:` match a repo a target
+names.
+
+Having nothing to write or check is not a failure: it prints a `SKIP` line
+with the reason and exits 0. That is the case when no checkout of a repo a
+target names is on this machine (a config with no `tunnel:` block included)
+or among those `--repos` and `--here` select, when `--repos` names only
+repos no target names, and when `--here` is a git checkout no target names;
+under `--json` the reason is in `skipped` (with
+`--check`: `ok: true`, `checked: 0`). An unknown `--repos` name, `--here`
+outside a git checkout, a config that cannot be read or parsed, and a file
+that cannot be written all exit non-zero.
 
 Writes machine-local files only, never anything you would commit: a
 "## Sharing a local app (skram-tunnel)" section in `AGENTS.local.md` (the

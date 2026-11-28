@@ -5,6 +5,25 @@ Versions follow semver.
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-11-27
+
+- Fixed: `verify` no longer reports "the access code did not stick" for a tunnel
+  on an `http://` loopback address.
+- macOS: install with `brew install skramstudios/tap/skram-tunnel`; the cask
+  ships bash, zsh and fish completions. The release archives include them too.
+  A copy in `~/.local/bin` (a dev build or an earlier `install.sh`) shadows the
+  Homebrew one: delete it and check `skram-tunnel version`.
+- `skram-tunnel agent install-rules` (with and without `--check`) now exits 0
+  when there is nothing of the tunnel's to write or check, and prints a
+  `SKIP` line saying why: no checkout of a repo a target names (including a
+  config with no `tunnel:` block), `--repos` naming only repos no target
+  names, or `--here` in a git checkout no target names. With `--json` the
+  reason is in `skipped`, and such an entry may have no `root`. It still
+  exits non-zero for an unknown repo name, `--here` outside a git checkout, a
+  config it cannot read or parse, and a file it cannot write. `--here` now
+  works in every checkout a plain run visits, including a linked worktree of
+  a repo listed only by `paths:` (no origin).
+
 ## [0.4.0] — 2026-09-27
 
 - Owned paths: a login that spans several hosts (an app, a login broker, an
