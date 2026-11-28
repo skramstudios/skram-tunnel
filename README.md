@@ -10,6 +10,8 @@ between the tunnel and your stack, collapses the app, its IdP and its APIs onto
 the one public origin, gates it behind an access code that is new on every
 start, and can walk the whole login to prove it works before you share it.
 
+![skram-tunnel shares an app and its login on a Cloudflare Quick Tunnel, verify walks the login through to the sign-in form, then stop](docs/demo.gif)
+
 ```bash
 skram-tunnel 3000                          # share a bare port
 skram-tunnel http://localhost:44324 \

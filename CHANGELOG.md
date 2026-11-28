@@ -5,6 +5,11 @@ Versions follow semver.
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-11-28
+
+- The README shows a recording: sharing an app and its login on a Cloudflare
+  Quick Tunnel, verifying it, and stopping.
+
 ## [0.5.0] — 2026-11-27
 
 - Fixed: `verify` no longer reports "the access code did not stick" for a tunnel
