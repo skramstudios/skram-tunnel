@@ -3,7 +3,11 @@
 What changed in each skram-tunnel release, for someone running the binary.
 Versions follow semver.
 
-## [Unreleased]
+## [0.5.2] — 2026-11-29
+
+- The README is shorter and organised by the problem each command solves. The
+  detail it carried moved to `docs/`: providers, configuration, a login that
+  spans several hosts, and agents.
 
 ## [0.5.1] — 2026-11-28
 
