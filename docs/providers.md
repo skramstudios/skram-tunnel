@@ -13,10 +13,18 @@ The transport, what gives the proxy a public origin, is a provider. Pick one wit
 
 ngrok and cloudflared run as containers beside Traefik. Tailscale is driven through the host's own `tailscale` CLI, and only the one port it uses is turned off again on `stop`; other Serve and Funnel handlers are left alone.
 
+## Listen on IPv4
+
+The proxy reaches this machine over IPv4. An app or identity provider that listens only on IPv6 loopback (`[::1]`, which a `localhost` dev server can pick) answers every request with a 502. A start refuses such an app, or one that is not listening at all, before anything changes. Bind `127.0.0.1`, for example with `--host 127.0.0.1`. `verify` makes the same check when it meets a 502.
+
+## Dev servers and rate limits
+
+A dev server (Vite, Next.js, webpack-dev-server) loads every module as its own request. One page view can use up a provider's request limit and leave a blank page. Share a production build and its preview server instead. Hot reload does not work through the tunnel. `verify` warns when it sees a dev server, and fails when a script on the page is refused.
+
 ## Native
 
 `--native` says the stack is already built for the public origin, so nothing is rewritten. It needs a hostname that survives a restart: a `domain:`, the `tailscale` provider, or a `--public-url`. A Quick Tunnel is refused, with the reason.
 
 ## Access
 
-The link is gated by an access code that is new on every start, so restarting the tunnel is what revokes a link you shared. A visitor who uses it stays in for 24 hours (`--access-ttl` changes that, `--no-auth` removes the gate). On a free ngrok domain the visitor taps Visit Site once on ngrok's warning page.
+The link is gated by an access code that is new on every start, so restarting the tunnel is what revokes a link you shared. To move your own running tunnel to another port or target without sending a new link, start it with `--keep-code`. The transport, the domain and the proxy's port (`--port`) stay as they are. A visitor who uses the link stays in for 24 hours (`--access-ttl` changes that, `--no-auth` removes the gate). On a free ngrok domain the visitor taps Visit Site once on ngrok's warning page.

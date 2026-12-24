@@ -1,16 +1,18 @@
 # Agents
 
+An agent that has only the binary starts with `skram-tunnel --skill`. It prints markdown: the version, the rules `agent install-rules` writes (without the Targets table) and how to reach more. It needs no config file and writes nothing.
+
 Every command takes `--json`: one object on stdout and nothing else there (`start`'s progress, compose output and banner move to stderr, and the QR code is skipped). `status --json` names who owns the running tunnel; `stop` and `verify` follow the same shape.
 
 When `verify` fails, its `next` entries carry the fix for each unrouted host: the CLI `flags` and the matching `tunnel_start` fields. Apply them, start again, and verify again. `skram-tunnel logs [traefik|provider]` prints the containers' logs; `status` names the state directory and the containers, and `docker logs <project>-traefik` is the fallback.
 
-There is one tunnel at a time. `start` refuses to take over a tunnel someone else owns. The refusal names the owner (actor, workspace, session, target, since when) and exits non-zero. `--replace` is the explicit takeover: it also revokes that owner's shared link, since the access code is new on every start. Restarting or reconfiguring your own tunnel needs no `--replace`.
+There is one tunnel at a time. `start` refuses to take over a tunnel someone else owns. The refusal names the owner (actor, workspace, session, target, since when) and exits non-zero. `--replace` is the explicit takeover: it also revokes that owner's shared link, since the access code is new on every start. Restarting or reconfiguring your own tunnel needs no `--replace`. Add `--keep-code` to move it to another port or target without sending a new link.
 
 ```bash
 skram-tunnel mcp
 ```
 
-Runs an MCP server on stdio with five tools, built on the same reports as `--json`: `tunnel_start` (`replace: true` is `--replace`), `tunnel_status`, `tunnel_stop`, `tunnel_verify` and `tunnel_logs`. Its instructions list the configured targets and the verify → `next` → restart loop. `tunnel_start` takes a field for every start flag (`idp`, `oidc`, `upstreams`, `paths`, `collapse_paths`, …), so an agent can try out a topology without writing config.
+Runs an MCP server on stdio. Its five tools are built on the same reports as `--json`: `tunnel_start` (`replace: true` is `--replace`, `keep_code: true` is `--keep-code`), `tunnel_status`, `tunnel_stop`, `tunnel_verify` and `tunnel_logs`. Its instructions list the configured targets and the verify → `next` → restart loop. `tunnel_start` takes a field for every start flag (`idp`, `oidc`, `upstreams`, `paths`, `collapse_paths`, …), so an agent can try out a topology without writing config.
 
 Its report, like `start --json`'s, carries three things. `share_url` is the link. `routing` says which upstream answers which path. `config` is the `tunnel.targets.<name>` YAML that reproduces the start, to paste into your config. `tunnel_status` also carries `qr` while the tunnel runs: the share URL as a terminal QR code, for the agent to paste into chat as a code block when a human wants to scan it. The tool never writes config itself.
 

@@ -14,13 +14,15 @@ skram-tunnel 3000 --provider cloudflared
 skram-tunnel verify
 ```
 
+An agent starts with `skram-tunnel --skill`: the rules it needs, printed from the binary.
+
 Homebrew 7 loads a cask only from a tap you trust. Without Homebrew, the install script is `curl -fsSL https://raw.githubusercontent.com/skramstudios/skram-tunnel/main/install.sh | sh`. Docker is the one hard prerequisite.
 
 ## Tour by problem
 
 - **The login breaks on the public URL**: name the identity provider with `--oidc` and `--idp`, and the app and its login answer on one origin. [Providers](providers.md) lists the transports.
 - **You cannot tell whether the link works until someone tries it**: `verify` walks the sign-in to the login form and prints the flags that fix a failed hop. [A login that spans several hosts](multi-host-login.md) shows the loop.
-- **Not everyone should reach it**: the access code is new on every start, and `tailscale:serve` keeps the link inside your tailnet. [Providers](providers.md#access).
+- **Not everyone should reach it**: the access code is new on every start unless you pass `--keep-code`. `tailscale:serve` keeps the link inside your tailnet. [Providers](providers.md#access).
 - **Another session already has the tunnel**: `status` names the owner, and `--replace` takes over. [Agents](agents.md).
 - **A coding agent needs to share a build**: `skram-tunnel mcp`, `--json` and `agent install-rules`. [Agents](agents.md).
 

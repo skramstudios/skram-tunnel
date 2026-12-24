@@ -3,6 +3,24 @@
 What changed in each skram-tunnel release, for someone running the binary.
 Versions follow semver.
 
+## [0.6.0] — 2026-12-23
+
+- `skram-tunnel --skill` prints the rules a coding agent needs, with no config
+  file. `--help` and the Homebrew install message point at it.
+- `--keep-code` (MCP `keep_code`) moves your running tunnel to another port or
+  target and keeps the link you already shared. It changes nothing when the new
+  target does not answer or the link is already dead.
+- Fixed: `verify` now gets past ngrok's warning page when your `--public-url`
+  is an ngrok address.
+- Fixed: a start now refuses an app or identity provider that it cannot reach,
+  such as one that listens only on IPv6 loopback, and says the fix. `verify`
+  explains a 502.
+- Fixed: when a tunnel fails to start, the error now shows the last lines of the
+  ngrok or cloudflared log, with tokens redacted, and nothing is left running.
+- Fixed: `verify` now fails when a script on the page is refused, such as by
+  the provider's request limit, and names the error. It also warns when the
+  page comes from a dev server: share a production build instead.
+
 ## [0.5.2] — 2026-11-29
 
 - The README is shorter and organised by the problem each command solves. The

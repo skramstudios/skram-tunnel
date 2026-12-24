@@ -54,7 +54,7 @@ The recording above shares a different login, a Keycloak behind a login broker, 
 
 ### Not everyone should reach it
 
-Every start makes a new access code, so restarting the tunnel revokes a link you shared. For reviewers who should not be on a public URL at all, `--provider tailscale:serve` keeps the link inside your tailnet. [Providers](docs/providers.md) lists every transport and what it needs.
+Every start makes a new access code, so restarting the tunnel revokes a link you shared, unless you move your own with `--keep-code`. For reviewers who should not be on a public URL at all, `--provider tailscale:serve` keeps the link inside your tailnet. [Providers](docs/providers.md) lists every transport and what it needs.
 
 ### Another session already has the tunnel
 
